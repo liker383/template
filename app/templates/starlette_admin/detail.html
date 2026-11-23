@@ -1,0 +1,6 @@
+{% extends "@core/detail.html" %} {% block detail_title %}
+<h3 class="card-title d-flex align-items-center gap-2">
+    <span>{{ obj["_meta"]["repr"] | safe }}</span>
+    <span class="text-muted">#{{ obj[view.pk_attr] }}</span>
+</h3>
+{% endblock %}

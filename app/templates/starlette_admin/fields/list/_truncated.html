@@ -1,0 +1,19 @@
+{# Переопределение стандартного макроса starlette-admin. Тултип длинного текста в списке показывает ПОЛНЫЙ текст с
+переносами строк: - data-bs-html="true" — рендерим <br />
+как перенос (их подставляет base.serialize); - title отдаём тем же (уже безопасным) контентом, без striptags, который
+раньше выкидывал <br />
+и слеплял всё в одну строку. Контент title прогоняем через forceescape: _content — это Markup (safe HTML, например
+ссылки-связи с href="..."), и без принудительного экранирования его кавычки/теги рвали бы сам атрибут title. После
+forceescape Bootstrap с data-bs-html="true" раскодирует entity обратно в HTML при показе тултипа. Ширину тултипа задаёт
+.tooltip-inner в custom.css. #} {% macro truncated() -%} {% set _content = caller() %} {# inline-edit-value marks the
+underline target for inline-editable cells. #}
+<span
+    class="align-middle d-inline-block text-truncate inline-edit-value"
+    data-bs-toggle="tooltip"
+    data-bs-placement="bottom"
+    data-bs-html="true"
+    title="{{ _content | trim | forceescape }}"
+    style="max-width: 30em"
+    >{{ _content }}</span
+>
+{%- endmacro %}
