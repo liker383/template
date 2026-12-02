@@ -1,4 +1,5 @@
 from sqlalchemy import or_
+from starlette.requests import Request
 from starlette_admin import StringField
 from starlette_admin.exceptions import FormValidationError
 from starlette_admin.fields import BooleanField, EmailField
@@ -28,7 +29,7 @@ class UserAdminView(BaseAdminView):
             menu_label="Пользователи",
         )
 
-    fields = [
+    fields = (
         User.id,
         User.username,
         User.full_name,
@@ -45,35 +46,35 @@ class UserAdminView(BaseAdminView):
         BooleanField("is_admin", label="Админ"),
         BooleanField("is_active", label="Активен"),
         User.account,
-    ]
+    )
 
-    exclude_fields_from_list = ["new_password", "password", "email"]
-    exclude_fields_from_detail = [
+    exclude_fields_from_list = (
         "new_password",
         "password",
-    ]
-    exclude_fields_from_create = [
+        "email",
+    )
+    exclude_fields_from_detail = (
         "new_password",
-    ]
-    exclude_fields_from_edit = [
         "password",
-    ]
+    )
+    exclude_fields_from_create = ("new_password",)
+    exclude_fields_from_edit = ("password",)
 
-    searchable_fields = [
+    searchable_fields = (
         User.username,
         User.full_name,
         User.email,
         "account_name",
-    ]
+    )
 
-    sortable_fields = [
+    sortable_fields = (
         User.id,
         User.username,
         User.full_name,
         User.is_active,
         User.is_admin,
         "account_name",
-    ]
+    )
     # Указываем, по какому именно столбцу в связанной таблице вести сортировку
     sortable_field_mapping = {"account_name": Account.name}
 
@@ -152,3 +153,12 @@ class UserAdminView(BaseAdminView):
             return obj
         except AccountLimitError as e:
             raise FormValidationError({"account": str(e)}) from None
+
+    def can_delete(self, request: Request) -> bool:
+        return True
+
+    def can_create(self, request: Request) -> bool:
+        return True
+
+    def can_edit(self, request: Request) -> bool:
+        return True

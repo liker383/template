@@ -63,6 +63,18 @@
         </style>
         {% endblock %} {% block head %}
         <link rel="stylesheet" href="{{ static_url(request, 'css/custom.css') }}" />
+        <script src="{{ static_url(request, 'js/theme.js', v=1) }}"></script>
+        <style>
+            :root {
+                --tblr-font-sans-serif:
+                    "Inter Var", -apple-system, BlinkMacSystemFont, San Francisco, Segoe UI, Roboto, Helvetica Neue,
+                    sans-serif;
+            }
+
+            body {
+                font-feature-settings: "cv03", "cv04", "cv11";
+            }
+        </style>
         {% endblock %}
     </head>
     <body {% block body_attributes %}{% endblock %}>

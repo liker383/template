@@ -1,52 +1,122 @@
+:root,
+:root[data-theme="light"] {
+    color-scheme: light;
+    --c-main: rgb(248, 248, 250); /* таблицы, сайдбар */
+    --c-secondary: rgb(160, 206, 140); /* плашки, кнопки, шапки таблиц */
+    --c-accent: rgb(110, 84, 186); /* акцент: primary, hover, ссылки, фокус */
+    --c-text: rgb(33, 33, 44); /* основной текст */
+    --c-danger: rgb(231, 45, 25); /* удаление, ошибки, отрицательный баланс */
+    --c-on-accent: rgb(255, 255, 255); /* текст на акцентной кнопке */
+    --my-bg-image: url("background.svg");
+    --my-bg-overlay: transparent; /* затемнение фоновой картинки */
+    --my-logo-bg: transparent;
+}
+:root[data-theme="dark"] {
+    color-scheme: dark;
+    --c-main: rgb(52, 49, 72); /* таблицы, сайдбар */
+    --c-secondary: rgb(86, 128, 82); /* плашки, кнопки, шапки таблиц */
+    --c-accent: rgb(172, 148, 244);
+    --c-text: rgb(244, 243, 250);
+    --c-danger: rgb(240, 96, 78);
+    --c-on-accent: rgb(28, 22, 52);
+    --my-bg-image: url("background.svg");
+    --my-bg-overlay: transparent; /* затемнение фоновой картинки */
+    --my-logo-bg: rgb(248, 248, 250);
+}
+/* =====================================================================
+   ПАРАМЕТРЫ ОТТЕНКОВ
+   ===================================================================== */
 :root {
-    /* ============ ТЕМА: достаточно менять только это ============ */
-    --c-main: rgb(240, 238, 233); /* основной: фон таблицы, sidebar, плашки */
-    --c-secondary: rgb(121, 174, 200); /* вторичный: кнопки, поля ввода, значения в detail, фон страницы */
-    --c-accent: rgb(82, 111, 137); /* третий: hover, активный пункт, подсветка фокуса */
-    --c-text: rgb(0, 0, 0); /* текст, рамки, главная кнопка */
+    --k-head-mix: 35%;
+    --k-table-mix: 15%;
+    --k-border-mix: 28%;
+    --k-border-accent-mix: 35%;
+    --k-input-focus-mix: 20%;
+    --k-detail-border-alpha: 20%;
+    --k-row-hover-alpha: 12%;
+    --k-active-alpha: 30%;
+    --k-glow-alpha: 30%;
+    --k-ring-alpha: 20%;
+    --k-soft-alpha: 14%;
+    --k-placeholder-alpha: 45%;
+    --k-navbar-alpha: 75%;
 
-    /* ============ ПАРАМЕТРЫ ОТТЕНКОВ (крутить при необходимости) ============ */
-    --k-head-mix: 40%; /* насколько шапка таблицы и ключи в detail темнее основного (доля акцентного) */
-    --k-table-mix: 20%; /* насколько шапка таблицы и ключи в detail темнее основного (доля акцентного) */
-    --k-border-mix: 85%; /* сила рамок: доля цвета текста */
-    --k-input-border-alpha: 50%; /* рамка полей ввода */
-    --k-detail-border-alpha: 35%; /* линии в detail */
-    --k-row-hover-alpha: 25%; /* hover строки таблицы */
-    --k-active-alpha: 50%; /* активный пункт меню */
-    --k-glow-alpha: 35%; /* подсветка поля при фокусе */
-    --k-placeholder-alpha: 50%; /* плейсхолдер */
-    --k-navbar-alpha: 75%; /* цвет пунктов меню в покое */
-    --my-col-max-width: 320px; /* максимальная ширина столбца таблицы */
+    --k-btn-gloss: 12%;
+    --k-btn-shadow: 18%;
+    --k-btn-radius: 8px;
 
-    /* ============ ПРОИЗВОДНЫЕ: не трогать ============ */
+    --k-card-radius: 12px;
+    --k-card-shadow: 15%;
+    --k-form-gap: 0.4rem;
+
+    --my-col-max-width: 320px;
+}
+
+/* =====================================================================
+   ПРОИЗВОДНЫЕ (не править вручную)
+   ===================================================================== */
+:root {
+    /* фоны */
     --my-page-bg: var(--c-secondary);
     --my-plate-bg: var(--c-secondary);
     --my-sidebar-bg: var(--c-main);
     --my-table-bg: var(--c-main);
-    --my-text: var(--c-text);
-    --my-border: color-mix(in srgb, var(--c-text) var(--k-border-mix), var(--c-main));
-
-    --my-accent: var(--c-accent);
-    --my-accent-active: color-mix(in srgb, var(--c-accent) var(--k-active-alpha), transparent);
-    --my-accent-glow: color-mix(in srgb, var(--c-accent) var(--k-glow-alpha), transparent);
-
-    --my-table-hover-bg: color-mix(in srgb, var(--c-text) var(--k-row-hover-alpha), transparent);
+    --my-menu-bg: var(--c-main);
+    --my-deep-bg: color-mix(in srgb, var(--c-main) 70%, black);
     --my-thead-bg: var(--c-secondary);
 
-    --my-detail-key-bg: color-mix(in srgb, var(--c-secondary) var(--k-head-mix), var(--c-main));
-    --my-detail-value-bg: color-mix(in srgb, var(--c-accent) var(--k-table-mix), var(--c-main));
+    /* текст */
+    --my-text: var(--c-text);
+    --my-text-strong: var(--c-text);
+    --my-muted: color-mix(in srgb, var(--c-text) 70%, var(--c-main));
+
+    /* границы */
+    --my-border: color-mix(in srgb, var(--c-text) var(--k-border-mix), var(--c-main));
+    --my-border-accent: color-mix(in srgb, var(--c-accent) var(--k-border-accent-mix), var(--c-main));
     --my-detail-border: color-mix(in srgb, var(--c-text) var(--k-detail-border-alpha), transparent);
 
+    /* акцент */
+    --my-accent: var(--c-accent);
+    /* ссылки: акцент, смешанный с цветом текста (на светлой теме темнее, на тёмной светлее) */
+    --my-accent-light: color-mix(in srgb, var(--c-accent) 70%, var(--c-text));
+    --my-accent-lighter: color-mix(in srgb, var(--c-accent) 50%, var(--c-text));
+    --my-accent-hi: color-mix(in srgb, var(--c-accent) 85%, white);
+    --my-accent-dark: color-mix(in srgb, var(--c-accent) 85%, black);
+    --my-accent-active: color-mix(in srgb, var(--c-accent) var(--k-active-alpha), transparent);
+    --my-accent-glow: color-mix(in srgb, var(--c-accent) var(--k-glow-alpha), transparent);
+    --my-accent-soft: color-mix(in srgb, var(--c-accent) var(--k-soft-alpha), transparent);
+    --my-ring: color-mix(in srgb, var(--c-accent) var(--k-ring-alpha), transparent);
+    --my-gradient: linear-gradient(135deg, var(--my-accent-hi), var(--c-accent) 55%, var(--my-accent-dark));
+
+    /* таблицы */
+    --my-table-hover-bg: color-mix(in srgb, var(--c-text) var(--k-row-hover-alpha), transparent);
+    --my-detail-key-bg: color-mix(in srgb, var(--c-secondary) var(--k-head-mix), var(--c-main));
+    --my-detail-value-bg: color-mix(in srgb, var(--c-accent) var(--k-table-mix), var(--c-main));
+
+    /* поля ввода */
     --my-input-bg: color-mix(in srgb, var(--c-accent) var(--k-table-mix), var(--c-main));
-    --my-input-border: color-mix(in srgb, var(--c-text) var(--k-input-border-alpha), transparent);
+    --my-input-bg-focus: color-mix(in srgb, var(--c-accent) var(--k-input-focus-mix), var(--c-main));
+    --my-input-border: var(--my-border-accent);
     --my-placeholder: color-mix(in srgb, var(--c-text) var(--k-placeholder-alpha), transparent);
 
+    /* кнопки */
     --my-btn-bg: var(--c-secondary);
-    --my-btn-border: var(--my-border);
+    --my-btn-border: var(--my-border-accent);
+    --my-primary-bg: var(--c-accent);
+    --my-primary-text: var(--c-on-accent);
+    --my-file-btn-bg: color-mix(in srgb, var(--c-accent) 25%, var(--c-secondary));
 
-    --my-primary-bg: var(--my-border);
-    --my-primary-text: var(--c-secondary);
+    /* danger */
+    --my-danger-bg: color-mix(in srgb, var(--c-danger) 22%, var(--c-main));
+    --my-danger-bg-hover: color-mix(in srgb, var(--c-danger) 32%, var(--c-main));
+    --my-danger-border: color-mix(in srgb, var(--c-danger) 55%, var(--c-main));
+    --my-danger-text: color-mix(in srgb, var(--c-danger) 65%, var(--c-text));
+    --my-danger-text-hover: color-mix(in srgb, var(--c-danger) 45%, var(--c-text));
+    --my-danger-soft: color-mix(in srgb, var(--c-danger) 15%, transparent);
+    --my-neg-row-bg: color-mix(in srgb, var(--c-danger) 20%, var(--c-main));
+    --my-neg-row-hover-bg: color-mix(in srgb, var(--c-danger) 30%, var(--c-main));
 
+    /* навбар */
     --my-navbar-color: color-mix(in srgb, var(--c-text) var(--k-navbar-alpha), transparent);
     --my-navbar-hover-color: var(--c-text);
     --my-navbar-active-color: var(--c-text);
@@ -54,19 +124,42 @@
     --my-navbar-brand-hover-color: var(--c-text);
     --my-navbar-toggler-border-color: color-mix(in srgb, var(--c-text) 25%, transparent);
 
-    --k-btn-gloss: 35%; /* светлый градиент сверху */
-    --k-btn-shadow: 14%; /* мягкая тень под кнопкой */
-    --k-btn-radius: 8px; /* скругление */
-
-    --k-card-radius: 12px; /* скругление карточек и таблиц */
-    --k-card-shadow: 12%; /* мягкая тень карточек */
-    --k-form-gap: 0.4rem; /* расстояние между полями в формах */
+    /* Tabler */
+    --tblr-body-color: var(--my-text);
+    --tblr-muted: var(--my-muted);
+    --tblr-link-color: var(--my-accent-light);
+    --tblr-link-hover-color: var(--my-accent-lighter);
 }
+
+/* =====================================================================
+   БАЗА
+   ===================================================================== */
 body {
-    background: url("background.svg") center / cover no-repeat fixed !important;
+    background:
+        linear-gradient(var(--my-bg-overlay), var(--my-bg-overlay)) center / cover no-repeat fixed,
+        var(--my-bg-image) center / cover no-repeat fixed !important;
+}
+
+/* переключатель темы (создаётся в theme.js) */
+.theme-toggle {
+    position: fixed;
+    right: 16px;
+    bottom: 16px;
+    z-index: 1070;
+    width: 40px;
+    height: 40px;
+    padding: 0 !important;
+    border-radius: 50% !important;
+    font-size: 18px;
+    line-height: 1;
 }
 .page-wrapper {
     background: transparent !important;
+}
+
+/* во всю ширину */
+.container-xl {
+    max-width: 100% !important;
 }
 
 /* header: без белой полосы, только имя справа */
@@ -75,6 +168,9 @@ header.navbar {
     border-bottom: 0 !important;
     box-shadow: none !important;
     min-height: 0;
+}
+header.navbar .navbar-nav {
+    align-items: center;
 }
 header.navbar .nav-link {
     background: var(--my-plate-bg);
@@ -87,12 +183,68 @@ header.navbar .nav-link * {
     color: var(--my-text) !important;
 }
 
-/* во всю ширину */
-.container-xl {
-    max-width: 100% !important;
+/* пользовательская кнопка в header */
+header.navbar .nav-link.dropdown-toggle {
+    border-radius: 9px;
+    padding: 8px 12px !important;
+    font-weight: 600;
+    transition: 0.2s ease;
+}
+header.navbar .nav-link.dropdown-toggle:hover,
+header.navbar .nav-link.dropdown-toggle.show {
+    background: var(--my-accent-soft) !important;
+}
+header.navbar .nav-link.dropdown-toggle:hover,
+header.navbar .nav-link.dropdown-toggle:hover *,
+header.navbar .nav-link.dropdown-toggle.show,
+header.navbar .nav-link.dropdown-toggle.show * {
+    color: var(--my-accent-light) !important;
+}
+header.navbar .avatar {
+    border: 2px solid var(--c-accent) !important;
+    background: var(--my-input-bg) !important;
+    color: var(--my-accent-light) !important;
+}
+header.navbar .dropdown-toggle::after {
+    border-top-color: var(--my-accent-light) !important;
+}
+header.navbar .dropdown-menu {
+    background: var(--my-menu-bg) !important;
+    border: 1px solid var(--my-border-accent) !important;
+    border-radius: 12px !important;
+    padding: 7px !important;
+    box-shadow: 0 12px 35px rgba(0, 0, 0, 0.45) !important;
+    min-width: 190px;
+}
+header.navbar .dropdown-item {
+    color: var(--my-text) !important;
+    border-radius: 7px !important;
+    padding: 10px 12px !important;
+    transition: 0.15s ease;
+}
+header.navbar .dropdown-item:hover,
+header.navbar .dropdown-item:focus {
+    background: var(--my-accent-soft) !important;
+    color: var(--my-accent-light) !important;
+}
+header.navbar .dropdown-item svg,
+header.navbar .dropdown-item i {
+    color: var(--my-accent-light) !important;
+}
+header.navbar .dropdown-divider {
+    border-color: var(--my-detail-border) !important;
+}
+header.navbar .dropdown-item.text-danger {
+    color: var(--my-danger-text) !important;
+}
+header.navbar .dropdown-item.text-danger:hover {
+    background: var(--my-danger-soft) !important;
+    color: var(--my-danger-text-hover) !important;
 }
 
-/* таблица */
+/* =====================================================================
+   ТАБЛИЦЫ И КАРТОЧКИ
+   ===================================================================== */
 .card {
     background-color: var(--my-table-bg) !important;
     border: 2px solid var(--my-border) !important;
@@ -122,13 +274,78 @@ header.navbar .nav-link * {
     border-bottom: 2px solid var(--my-border) !important;
 }
 
-/* detail view: таблица атрибут / значение */
+/* футер таблицы и пагинация */
+.card-footer {
+    background: transparent;
+    border-top: 1px solid var(--my-border);
+    color: var(--my-text);
+}
+.card-footer .text-secondary,
+.card-footer .text-muted {
+    color: var(--my-text) !important;
+}
+.card-footer .pagination .page-link {
+    background: var(--my-btn-bg);
+    border: 1px solid var(--my-btn-border);
+    color: var(--my-text) !important;
+}
+.card-footer .pagination .page-link:hover {
+    background: var(--my-accent);
+}
+.card-footer .pagination .page-item.active .page-link {
+    background: var(--my-primary-bg);
+    border-color: var(--my-primary-bg);
+    color: var(--my-primary-text) !important;
+}
+.card-footer .pagination .page-item.disabled .page-link {
+    opacity: 0.6;
+}
+
+/* вложенные карточки: вторичный фон, шапка чуть темнее основного */
+.card .card {
+    background-color: var(--my-detail-value-bg) !important;
+    border: 1px solid var(--my-detail-border) !important;
+}
+.card .card .card-header,
+.card-header.bg-secondary {
+    background: var(--my-thead-bg) !important;
+    color: var(--my-text) !important;
+    border-bottom: 1px solid var(--my-detail-border) !important;
+}
+
+/* подсветка отрицательного баланса */
+.table th[data-column="tarif"],
+.table td[data-column="tarif"] {
+    min-width: 250px;
+}
+.table tbody tr:has(> td[data-column="balans"][data-negative="true"]) > td {
+    background-color: var(--my-neg-row-bg) !important;
+    box-shadow: none !important;
+}
+.table tbody tr:has(> td[data-column="balans"][data-negative="true"]):hover > td {
+    background-color: var(--my-neg-row-hover-bg) !important;
+}
+
+/* related-tables */
+.related-tables-card > .card-body {
+    background-color: var(--my-table-bg);
+}
+.related-tables-card .nav-tabs .nav-link {
+    color: var(--my-text) !important;
+}
+.related-tables-card .nav-tabs .nav-link.active {
+    background: var(--my-table-bg) !important;
+    border-color: var(--my-border) var(--my-border) var(--my-table-bg) !important;
+}
+
+/* =====================================================================
+   DETAIL VIEW: таблица атрибут / значение
+   ===================================================================== */
 .card .table-bordered {
     --tblr-border-color: var(--my-detail-border);
     border-color: var(--my-detail-border);
     width: 100%;
 }
-/* detail view: компактнее по высоте */
 .card .table-bordered tbody td {
     padding-top: 0.2rem !important;
     padding-bottom: 0.2rem !important;
@@ -145,7 +362,7 @@ header.navbar .nav-link * {
     width: 90%;
 }
 
-/* Detail view: нормальная таблица атрибутов на мобильных устройствах */
+/* нормальная таблица атрибутов на мобильных */
 @media (max-width: 767.98px) {
     .card .table-bordered {
         display: table !important;
@@ -153,17 +370,13 @@ header.navbar .nav-link * {
         table-layout: fixed !important;
         border-collapse: collapse;
     }
-
     .card .table-bordered thead {
         display: table-header-group !important;
     }
-
-    /* Заголовок detail-таблицы: одна строка, два столбца */
     .card .table-bordered thead tr {
         display: table-row !important;
         width: 100% !important;
     }
-
     .card .table-bordered thead th {
         display: table-cell !important;
         width: auto !important;
@@ -171,24 +384,19 @@ header.navbar .nav-link * {
         white-space: normal !important;
         padding: 0.45rem 0.75rem !important;
     }
-
     .card .table-bordered thead th:first-child {
         width: 35% !important;
     }
-
     .card .table-bordered thead th:nth-child(2) {
         width: 65% !important;
     }
-
     .card .table-bordered tbody {
         display: table-row-group !important;
     }
-
     .card .table-bordered tbody tr {
         display: table-row !important;
         width: 100% !important;
     }
-
     .card .table-bordered thead th,
     .card .table-bordered tbody td {
         display: table-cell !important;
@@ -198,17 +406,14 @@ header.navbar .nav-link * {
         word-break: normal;
         vertical-align: top;
     }
-
     .card .table-bordered tbody td:first-child {
         width: 35% !important;
     }
-
     .card .table-bordered tbody td:nth-child(2) {
         width: 65% !important;
     }
-
-    /* Убираем подписи ATTRIBUTE / VALUE, которые мобильная тема
-       добавляет к каждой ячейке через псевдоэлементы. */
+    /* убираем подписи ATTRIBUTE / VALUE, которые мобильная тема
+       добавляет к каждой ячейке через псевдоэлементы */
     .card .table-bordered tbody td::before,
     .card .table-bordered tbody td::after {
         content: none !important;
@@ -216,169 +421,87 @@ header.navbar .nav-link * {
     }
 }
 
-/* чекбоксы */
+/* =====================================================================
+   ФОРМЫ: поля ввода, select, чекбоксы
+   ===================================================================== */
+.form-control,
+.form-select,
+select,
+textarea,
+input:not([type="checkbox"]):not([type="radio"]):not([type="submit"]):not([type="button"]):not([type="hidden"]) {
+    background-color: var(--my-input-bg) !important;
+    color: var(--my-text) !important;
+    border: 1px solid var(--my-input-border) !important;
+    border-radius: 8px !important;
+}
+.form-control::placeholder,
+textarea::placeholder,
+input::placeholder {
+    color: var(--my-muted) !important;
+    opacity: 1 !important;
+}
+.form-control:focus,
+.form-select:focus,
+select:focus,
+textarea:focus,
+input:focus {
+    background-color: var(--my-input-bg-focus) !important;
+    color: var(--my-text) !important;
+    border-color: var(--c-accent) !important;
+    box-shadow: 0 0 0 3px var(--my-ring) !important;
+    outline: none !important;
+}
+select option {
+    background: var(--my-input-bg) !important;
+    color: var(--my-text) !important;
+}
+
+/* автозаполнение Chrome */
+input:-webkit-autofill,
+input:-webkit-autofill:hover,
+input:-webkit-autofill:focus,
+textarea:-webkit-autofill,
+textarea:-webkit-autofill:hover,
+textarea:-webkit-autofill:focus,
+select:-webkit-autofill {
+    -webkit-text-fill-color: var(--my-text) !important;
+    -webkit-box-shadow: 0 0 0 1000px var(--my-input-bg) inset !important;
+    transition: background-color 99999s ease-in-out 0s;
+}
+
+.input-group-text {
+    background: var(--my-input-bg-focus) !important;
+    color: var(--my-text) !important;
+    border-color: var(--my-input-border) !important;
+}
+
+/* чекбоксы и радио */
+.form-check-input {
+    background-color: var(--my-input-bg) !important;
+    border-color: var(--my-input-border) !important;
+}
 .form-check-input:checked {
-    background-color: var(--my-border);
-    border-color: var(--my-border);
+    background-color: var(--c-accent) !important;
+    border-color: var(--c-accent) !important;
 }
-
-/* строка поиска и поля ввода (карточка списка и формы) */
-.card-header .form-control,
-.card-footer .form-select,
-form .card-body .form-control,
-form .card-body .form-select {
-    background-color: var(--my-input-bg);
-    border: 1px solid var(--my-input-border);
-    color: var(--my-text);
+.form-check-input:focus {
+    border-color: var(--c-accent) !important;
+    box-shadow: 0 0 0 3px var(--my-ring) !important;
 }
-.card-header .form-control::placeholder,
-form .card-body .form-control::placeholder {
-    color: var(--my-placeholder);
-}
-.card-header .form-control:focus,
-.card-footer .form-select:focus,
-form .card-body .form-control:focus,
-form .card-body .form-select:focus {
-    background-color: var(--my-input-bg);
-    border-color: var(--my-border);
-    box-shadow: 0 0 0 0.2rem var(--my-accent-glow);
-}
-
-/* кнопки тулбара */
-.card-header .btn:not(.btn-primary) {
-    background: var(--my-btn-bg);
-    border: 1px solid var(--my-btn-border);
-    color: var(--my-text);
-}
-.card-header .btn:not(.btn-primary):hover,
-.card-header .btn:not(.btn-primary):focus {
-    background: var(--my-accent);
-    border-color: var(--my-btn-border);
-    color: var(--my-text);
-}
-.card-header .btn-primary {
-    background: var(--my-primary-bg);
-    border: 1px solid var(--my-primary-bg);
-    color: var(--my-primary-text);
-}
-.card-header .btn-primary:hover,
-.card-header .btn-primary:focus {
-    background: var(--my-accent);
-    border-color: var(--my-btn-border);
-    color: var(--my-text);
-}
-
-/* выпадающие меню тулбара (Columns и т.п.) */
-.card-header .dropdown-menu {
-    background: var(--my-btn-bg);
-    border: 1px solid var(--my-btn-border);
-    color: var(--my-text);
-}
-.card-header .dropdown-menu .dropdown-item {
-    color: var(--my-text);
-}
-.card-header .dropdown-menu .dropdown-item:hover {
-    background: var(--my-accent);
-}
-
-/* футер таблицы и пагинация */
-.card-footer {
-    background: transparent;
-    border-top: 1px solid var(--my-border);
-    color: var(--my-text);
-}
-.card-footer .text-secondary,
-.card-footer .text-muted {
+.form-check-label {
     color: var(--my-text) !important;
 }
-.card-footer .pagination .page-link {
-    background: var(--my-btn-bg);
-    border: 1px solid var(--my-btn-border);
-    color: var(--my-text);
-}
-.card-footer .pagination .page-link:hover {
-    background: var(--my-accent);
-}
-.card-footer .pagination .page-item.active .page-link {
-    background: var(--my-primary-bg);
-    border-color: var(--my-primary-bg);
-    color: var(--my-primary-text);
-}
-.card-footer .pagination .page-item.disabled .page-link {
-    opacity: 0.5;
-}
 
-/* sidebar */
-aside.navbar-vertical {
-    background-color: var(--my-sidebar-bg) !important;
-    --tblr-navbar-color: var(--my-navbar-color);
-    --tblr-navbar-hover-color: var(--my-navbar-hover-color);
-    --tblr-navbar-active-color: var(--my-navbar-active-color);
-    --tblr-navbar-brand-color: var(--my-navbar-brand-color);
-    --tblr-navbar-brand-hover-color: var(--my-navbar-brand-hover-color);
-    --tblr-navbar-toggler-border-color: var(--my-navbar-toggler-border-color);
-}
-aside.navbar-vertical .navbar-brand a,
-aside.navbar-vertical .nav-link,
-aside.navbar-vertical .nav-link * {
+/* file input */
+input[type="file"] {
     color: var(--my-text) !important;
+    background: var(--my-input-bg) !important;
 }
-aside.navbar-vertical .nav-link:hover {
-    background: var(--my-accent);
-    border-radius: 6px;
-}
-aside.navbar-vertical .nav-link.active {
-    background: var(--my-accent-active);
-    border-radius: 6px;
-}
-
-/* sidebar: вложенные пункты */
-.navbar-collapse .dropdown-menu {
-    background: transparent !important;
-    border: 0 !important;
-    box-shadow: none !important;
+input[type="file"]::file-selector-button {
+    background: var(--my-file-btn-bg) !important;
     color: var(--my-text) !important;
-    --tblr-navbar-active-bg: var(--my-accent-active);
-}
-.navbar-collapse .dropdown-menu .dropdown-item {
-    color: var(--my-text) !important;
-    background: transparent;
-    border-radius: 6px;
-}
-.navbar-collapse .dropdown-menu .dropdown-item:hover,
-.navbar-collapse .dropdown-menu .dropdown-item:focus {
-    background: var(--my-accent) !important;
-}
-.navbar-collapse .dropdown-menu .dropdown-item.active {
-    background: var(--my-accent-active) !important;
-}
-
-/* заголовок и хлебные крошки */
-.page-header h1 {
-    display: inline-block;
-    margin: 0;
-    padding: 0.35rem 0.8rem;
-    background: var(--my-plate-bg);
-    border: 2px solid var(--my-border);
-    border-radius: 6px;
-    color: var(--my-text) !important;
-}
-.page-header .breadcrumb {
-    display: flex;
-    flex-wrap: nowrap;
-    flex-shrink: 0;
-    width: fit-content;
-    white-space: nowrap;
-    margin: 0;
-    padding: 0.35rem 0.8rem;
-    background: var(--my-plate-bg);
-    border: 2px solid var(--my-border);
-    border-radius: 6px;
-}
-.page-header .breadcrumb a,
-.page-header .breadcrumb-item.active,
-.page-header .breadcrumb-item + .breadcrumb-item::before {
-    color: var(--my-text) !important;
+    border: 1px solid var(--my-border-accent) !important;
+    border-radius: 6px !important;
 }
 
 /* формы создания и редактирования: компактнее */
@@ -402,7 +525,7 @@ form .card-body .form-select {
     min-height: 0;
 }
 
-/* формы: переключатели, подпись и тумблер в одну строку */
+/* переключатели: подпись и тумблер в одну строку */
 form .card-body .mb-3:has(.form-switch) {
     display: flex;
     align-items: center;
@@ -416,7 +539,9 @@ form .card-body .form-switch {
     min-height: 0;
 }
 
-/* select2: поле выбора */
+/* =====================================================================
+   SELECT2
+   ===================================================================== */
 .select2-container--default .select2-selection--single,
 .select2-container--default .select2-selection--multiple {
     background-color: var(--my-input-bg) !important;
@@ -447,7 +572,7 @@ form .card-body .form-switch {
     box-shadow: 0 0 0 0.2rem var(--my-accent-glow) !important;
 }
 
-/* select2: выбранные значения (теги) в multiple */
+/* выбранные значения (теги) в multiple */
 .select2-container--default .select2-selection--multiple .select2-selection__choice {
     background: var(--my-thead-bg) !important;
     border: 1px solid var(--my-input-border) !important;
@@ -458,7 +583,7 @@ form .card-body .form-switch {
     border-right-color: var(--my-input-border) !important;
 }
 
-/* select2: выпадающий список (находится в body, вне карточки) */
+/* выпадающий список (находится в body, вне карточки) */
 .select2-dropdown {
     background-color: var(--my-input-bg) !important;
     border: 1px solid var(--my-btn-border) !important;
@@ -483,7 +608,7 @@ form .card-body .form-switch {
     color: var(--my-text) !important;
 }
 
-/* select2: компактная высота, как у обычных полей в формах */
+/* компактная высота, как у обычных полей в формах */
 form .card-body .select2-container--default .select2-selection--single,
 form .card-body .select2-container--default .select2-selection--multiple {
     min-height: calc(1.25rem + 0.5rem + 2px) !important;
@@ -498,18 +623,319 @@ form .card-body .select2-container--default .select2-selection--single .select2-
     height: calc(1.25rem + 0.5rem) !important;
 }
 
-/* страница логина: бейдж под логотипом */
-.container-tight .navbar-brand {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    padding: 0.6rem 1.2rem;
-    background: var(--my-plate-bg);
-    border: 2px solid var(--my-border);
-    border-radius: 10px;
+/* =====================================================================
+   КНОПКИ
+   ===================================================================== */
+
+/* вторичные (Save and add another и т.п.) */
+.btn-secondary,
+.btn-light,
+.btn-default,
+.btn-outline-secondary,
+.btn-outline-primary,
+.card-header .btn:not(.btn-primary),
+button:not(.btn-primary):not(.btn-danger):not(.btn-success) {
+    background: var(--my-btn-bg) !important;
+    color: var(--my-text) !important;
+    border: 1px solid var(--my-btn-border) !important;
+    border-radius: 8px !important;
+}
+.btn-secondary:hover,
+.btn-light:hover,
+.btn-default:hover,
+.btn-outline-secondary:hover,
+.btn-outline-primary:hover,
+.card-header .btn:not(.btn-primary):hover,
+.card-header .btn:not(.btn-primary):focus,
+button:not(.btn-primary):not(.btn-danger):not(.btn-success):hover {
+    background: var(--my-accent-soft) !important;
+    color: var(--my-accent-lighter) !important;
+    border-color: var(--c-accent) !important;
 }
 
-/* дашборд */
+/* primary */
+.btn-primary {
+    background-color: var(--my-primary-bg) !important;
+    background-image: var(--my-gradient) !important;
+    border: none !important;
+    color: var(--my-primary-text) !important;
+    border-radius: 8px !important;
+    font-weight: 600 !important;
+}
+.btn-primary:hover {
+    filter: brightness(1.12);
+    box-shadow: 0 0 16px var(--my-accent-glow);
+}
+
+/* danger / cancel */
+.btn-danger {
+    background: var(--my-danger-bg) !important;
+    color: var(--my-danger-text) !important;
+    border: 1px solid var(--my-danger-border) !important;
+}
+.btn-danger:hover {
+    background: var(--my-danger-bg-hover) !important;
+    color: var(--my-danger-text-hover) !important;
+}
+
+/* disabled */
+.form-control:disabled,
+.form-select:disabled,
+button:disabled,
+.btn:disabled {
+    opacity: 0.5 !important;
+    cursor: not-allowed;
+}
+
+.btn + .btn {
+    margin-left: 4px;
+}
+
+/* мягкий объём: тулбар, пагинация, кнопки действий, футер модалок */
+.page-header .btn,
+.card-header .btn,
+.modal-footer .btn,
+.card-footer .pagination .page-link {
+    border-radius: var(--k-btn-radius);
+    background-image: linear-gradient(
+        180deg,
+        color-mix(in srgb, white var(--k-btn-gloss), transparent),
+        transparent 70%
+    ) !important;
+    box-shadow:
+        0 1px 2px color-mix(in srgb, var(--c-text) var(--k-btn-shadow), transparent),
+        0 3px 8px color-mix(in srgb, var(--c-text) calc(var(--k-btn-shadow) / 2), transparent);
+    transition:
+        box-shadow 0.15s ease,
+        transform 0.15s ease,
+        background-color 0.15s ease;
+}
+.card-header .btn:hover,
+.modal-footer .btn:hover,
+.card-footer .pagination .page-link:hover {
+    transform: translateY(-1px);
+    box-shadow:
+        0 2px 4px color-mix(in srgb, var(--c-text) var(--k-btn-shadow), transparent),
+        0 6px 14px color-mix(in srgb, var(--c-text) calc(var(--k-btn-shadow) * 0.8), transparent);
+}
+.card-header .btn:active,
+.modal-footer .btn:active,
+.card-footer .pagination .page-link:active {
+    transform: translateY(0);
+    box-shadow: inset 0 1px 3px color-mix(in srgb, var(--c-text) 25%, transparent);
+}
+.card-header .btn:focus-visible,
+.modal-footer .btn:focus-visible,
+.card-footer .pagination .page-link:focus-visible {
+    box-shadow: 0 0 0 0.2rem var(--my-accent-glow);
+}
+.card-footer .pagination .page-item.disabled .page-link {
+    box-shadow: none;
+    transform: none;
+    background-image: none !important;
+}
+
+/* выпадающие меню тулбара (Columns и т.п.) */
+.card-header .dropdown-menu {
+    background: var(--my-btn-bg);
+    border: 1px solid var(--my-btn-border);
+    color: var(--my-text);
+}
+.card-header .dropdown-menu .dropdown-item {
+    color: var(--my-text);
+}
+.card-header .dropdown-menu .dropdown-item:hover {
+    background: var(--my-accent);
+}
+.card-header .dropdown-menu,
+.select2-dropdown {
+    border-radius: 8px;
+    box-shadow:
+        0 4px 12px color-mix(in srgb, var(--c-text) var(--k-card-shadow), transparent),
+        0 12px 28px color-mix(in srgb, var(--c-text) calc(var(--k-card-shadow) * 0.8), transparent) !important;
+}
+
+/* =====================================================================
+   ОБЪЁМ: карточки, шапка таблицы, плашки
+   ===================================================================== */
+.card {
+    border-radius: var(--k-card-radius) !important;
+    box-shadow:
+        0 1px 2px color-mix(in srgb, var(--c-text) var(--k-card-shadow), transparent),
+        0 8px 24px color-mix(in srgb, var(--c-text) calc(var(--k-card-shadow) * 0.9), transparent) !important;
+}
+.card .card {
+    border-radius: 8px !important;
+    box-shadow: 0 1px 3px color-mix(in srgb, var(--c-text) var(--k-card-shadow), transparent) !important;
+}
+
+/* шапка таблицы: лёгкий блик сверху */
+.card .table thead th {
+    background-image: linear-gradient(
+        180deg,
+        color-mix(in srgb, white var(--k-btn-gloss), transparent),
+        transparent 80%
+    ) !important;
+}
+
+/* detail view: названия полей как кнопки, значения слегка утоплены */
+.card .table-bordered tbody td:first-child {
+    background-image: linear-gradient(
+        180deg,
+        color-mix(in srgb, white var(--k-btn-gloss), transparent),
+        transparent 70%
+    );
+    box-shadow:
+        inset 0 1px 0 color-mix(in srgb, white var(--k-btn-gloss), transparent),
+        inset 0 -1px 0 color-mix(in srgb, var(--c-text) var(--k-btn-shadow), transparent),
+        inset -4px 0 5px -4px color-mix(in srgb, var(--c-text) var(--k-btn-shadow), transparent);
+    transition: background-color 0.15s ease;
+}
+.card .table-bordered tbody td:nth-child(2) {
+    box-shadow: inset 0 2px 3px -1px color-mix(in srgb, var(--c-text) var(--k-btn-shadow), transparent);
+}
+.card .table-bordered tbody tr:hover td:first-child {
+    background-color: var(--my-accent);
+}
+
+/* =====================================================================
+   SIDEBAR
+   ===================================================================== */
+aside.navbar-vertical {
+    background-color: var(--my-sidebar-bg) !important;
+    --tblr-navbar-color: var(--my-navbar-color);
+    --tblr-navbar-hover-color: var(--my-navbar-hover-color);
+    --tblr-navbar-active-color: var(--my-navbar-active-color);
+    --tblr-navbar-brand-color: var(--my-navbar-brand-color);
+    --tblr-navbar-brand-hover-color: var(--my-navbar-brand-hover-color);
+    --tblr-navbar-toggler-border-color: var(--my-navbar-toggler-border-color);
+}
+aside.navbar-vertical .navbar-brand a,
+aside.navbar-vertical .nav-link,
+aside.navbar-vertical .nav-link * {
+    color: var(--my-text) !important;
+}
+aside.navbar-vertical .nav-link:hover {
+    background: var(--my-accent);
+    border-radius: 6px;
+}
+aside.navbar-vertical .nav-link.active {
+    background: var(--my-accent-active);
+    border-radius: 6px;
+}
+.navbar-vertical .nav-link:hover {
+    color: var(--my-primary-text) !important;
+}
+.navbar-vertical .nav-link.active {
+    color: var(--my-accent-light) !important;
+}
+
+/* логотип */
+.navbar-vertical .navbar-brand {
+    height: 190px !important;
+    min-height: 190px !important;
+    padding: 15px 8px !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    overflow: visible !important;
+}
+.navbar-vertical .navbar-brand img,
+.navbar-vertical .navbar-brand-image,
+.navbar-vertical a.navbar-brand img {
+    display: block !important;
+    width: 150px !important;
+    height: 150px !important;
+    min-width: 150px !important;
+    min-height: 150px !important;
+    max-width: none !important;
+    max-height: none !important;
+    object-fit: contain !important;
+    flex-shrink: 0 !important;
+}
+
+/* отступ до первого пункта меню */
+.navbar-vertical .navbar-nav {
+    margin-top: 10px !important;
+}
+.navbar-vertical .navbar-brand img,
+.navbar-vertical .navbar-brand-image,
+.navbar-vertical a.navbar-brand img {
+    background: var(--my-logo-bg);
+    border-radius: 12px;
+    padding: 10px;
+    box-sizing: border-box;
+}
+/* вложенные пункты */
+.navbar-collapse .dropdown-menu {
+    background: transparent !important;
+    border: 0 !important;
+    box-shadow: none !important;
+    color: var(--my-text) !important;
+    --tblr-navbar-active-bg: var(--my-accent-active);
+}
+.navbar-collapse .dropdown-menu .dropdown-item {
+    color: var(--my-text) !important;
+    background: transparent;
+    border-radius: 6px;
+}
+.navbar-collapse .dropdown-menu .dropdown-item:hover,
+.navbar-collapse .dropdown-menu .dropdown-item:focus {
+    background: var(--my-accent) !important;
+}
+.navbar-collapse .dropdown-menu .dropdown-item.active {
+    background: var(--my-accent-active) !important;
+}
+
+/* =====================================================================
+   ЗАГОЛОВОК СТРАНИЦЫ, КРОШКИ, ПЛАШКИ
+   ===================================================================== */
+.page-header h1 {
+    display: inline-block;
+    margin: 0;
+    padding: 0.35rem 0.8rem;
+    background: var(--my-plate-bg);
+    border: 2px solid var(--my-border);
+    border-radius: 6px;
+    color: var(--my-text) !important;
+}
+.page-header .breadcrumb {
+    display: flex;
+    flex-wrap: nowrap;
+    flex-shrink: 0;
+    width: fit-content;
+    white-space: nowrap;
+    margin: 0;
+    padding: 0.35rem 0.8rem;
+    background: var(--my-plate-bg);
+    border: 2px solid var(--my-border);
+    border-radius: 6px;
+}
+.page-header .breadcrumb a,
+.page-header .breadcrumb-item.active,
+.page-header .breadcrumb-item + .breadcrumb-item::before {
+    color: var(--my-text) !important;
+}
+
+/* плашки: заголовок страницы, крошки, имя пользователя, бейдж логотипа на логине */
+.page-header h1,
+.page-header .breadcrumb,
+header.navbar .nav-link,
+.container-tight .navbar-brand {
+    border-radius: var(--k-btn-radius);
+    background-image: linear-gradient(
+        180deg,
+        color-mix(in srgb, white var(--k-btn-gloss), transparent),
+        transparent 70%
+    );
+    box-shadow:
+        0 1px 2px color-mix(in srgb, var(--c-text) var(--k-btn-shadow), transparent),
+        0 3px 8px color-mix(in srgb, var(--c-text) calc(var(--k-btn-shadow) / 2), transparent);
+}
+
+/* =====================================================================
+   ДАШБОРД
+   ===================================================================== */
 .card-header[data-bs-toggle="collapse"] {
     cursor: pointer;
 }
@@ -532,18 +958,6 @@ form .card-body .select2-container--default .select2-selection--single .select2-
     color: var(--my-text) !important;
 }
 
-/* вложенные карточки: вторичный фон, шапка чуть темнее основного */
-.card .card {
-    background-color: var(--my-detail-value-bg) !important;
-    border: 1px solid var(--my-detail-border) !important;
-}
-.card .card .card-header,
-.card-header.bg-secondary {
-    background: var(--my-thead-bg) !important;
-    color: var(--my-text) !important;
-    border-bottom: 1px solid var(--my-detail-border) !important;
-}
-
 /* бейджи и прогресс-бары */
 .badge.dash-badge,
 .badge.bg-secondary {
@@ -559,142 +973,84 @@ form .card-body .select2-container--default .select2-selection--single .select2-
 .dash-disk {
     border: 1px solid var(--my-detail-border);
 }
-
-/* кнопки: мягкий объём */
-.card-header .btn,
-.card-footer .pagination .page-link {
-    border-radius: var(--k-btn-radius);
-    background-image: linear-gradient(
-        180deg,
-        color-mix(in srgb, white var(--k-btn-gloss), transparent),
-        transparent 70%
-    ) !important;
-    box-shadow:
-        0 1px 2px color-mix(in srgb, var(--c-text) var(--k-btn-shadow), transparent),
-        0 3px 8px color-mix(in srgb, var(--c-text) calc(var(--k-btn-shadow) / 2), transparent);
-    transition:
-        box-shadow 0.15s ease,
-        transform 0.15s ease,
-        background-color 0.15s ease;
-}
-.card-header .btn:hover,
-.card-footer .pagination .page-link:hover {
-    transform: translateY(-1px);
-    box-shadow:
-        0 2px 4px color-mix(in srgb, var(--c-text) var(--k-btn-shadow), transparent),
-        0 6px 14px color-mix(in srgb, var(--c-text) calc(var(--k-btn-shadow) * 0.8), transparent);
-}
-.card-header .btn:active,
-.card-footer .pagination .page-link:active {
-    transform: translateY(0);
-    box-shadow: inset 0 1px 3px color-mix(in srgb, var(--c-text) 25%, transparent);
-}
-.card-header .btn:focus-visible,
-.card-footer .pagination .page-link:focus-visible {
-    box-shadow: 0 0 0 0.2rem var(--my-accent-glow);
-}
-.card-footer .pagination .page-item.disabled .page-link {
-    box-shadow: none;
-    transform: none;
-    background-image: none !important;
+.bg-purple {
+    background-color: var(--c-accent) !important;
 }
 
-/* таблицы и карточки: мягкий объём */
-.card {
-    border-radius: var(--k-card-radius) !important;
-    box-shadow:
-        0 1px 2px color-mix(in srgb, var(--c-text) var(--k-card-shadow), transparent),
-        0 8px 24px color-mix(in srgb, var(--c-text) calc(var(--k-card-shadow) * 0.9), transparent) !important;
+/* текст дашборда */
+.page-wrapper,
+.page-body,
+.page-wrapper h1,
+.page-wrapper h2,
+.page-wrapper h3,
+.page-wrapper h4,
+.page-wrapper p,
+.page-wrapper span,
+.page-wrapper label {
+    color: var(--my-text);
 }
-.card .card {
-    border-radius: 8px !important;
-    box-shadow: 0 1px 3px color-mix(in srgb, var(--c-text) var(--k-card-shadow), transparent) !important;
+.page-wrapper .page-title {
+    color: var(--my-text-strong) !important;
+    font-weight: 700;
 }
-
-/* шапка таблицы: лёгкий блик сверху */
-.card .table thead th {
-    background-image: linear-gradient(
-        180deg,
-        color-mix(in srgb, white var(--k-btn-gloss), transparent),
-        transparent 80%
-    ) !important;
+.page-wrapper .card-title,
+.page-wrapper .card-title a {
+    color: var(--my-text-strong) !important;
+    font-weight: 600;
 }
-
-/* выпадающие меню тулбара и select2 */
-.card-header .dropdown-menu,
-.select2-dropdown {
-    border-radius: 8px;
-    box-shadow:
-        0 4px 12px color-mix(in srgb, var(--c-text) var(--k-card-shadow), transparent),
-        0 12px 28px color-mix(in srgb, var(--c-text) calc(var(--k-card-shadow) * 0.8), transparent) !important;
+.page-wrapper .text-muted,
+.page-wrapper .text-secondary,
+.page-wrapper .card-body .text-muted {
+    color: var(--my-muted) !important;
 }
-
-/* плашки: заголовок страницы, крошки, имя пользователя, бейдж логотипа на логине */
-.page-header h1,
-.page-header .breadcrumb,
-header.navbar .nav-link,
-.container-tight .navbar-brand {
-    border-radius: var(--k-btn-radius);
-    background-image: linear-gradient(
-        180deg,
-        color-mix(in srgb, white var(--k-btn-gloss), transparent),
-        transparent 70%
-    );
-    box-shadow:
-        0 1px 2px color-mix(in srgb, var(--c-text) var(--k-btn-shadow), transparent),
-        0 3px 8px color-mix(in srgb, var(--c-text) calc(var(--k-btn-shadow) / 2), transparent);
+.page-wrapper a:not(.btn):not(.page-link) {
+    color: var(--my-accent-light) !important;
+}
+.page-wrapper a:not(.btn):not(.page-link):hover {
+    color: var(--my-accent-lighter) !important;
+}
+.page-wrapper .card-title svg,
+.page-wrapper .card-title i {
+    color: var(--c-accent) !important;
 }
 
-/* detail view: названия полей как кнопки, значения слегка утоплены */
-.card .table-bordered tbody td:first-child {
-    background-image: linear-gradient(
-        180deg,
-        color-mix(in srgb, white var(--k-btn-gloss), transparent),
-        transparent 70%
-    );
-    box-shadow:
-        inset 0 1px 0 color-mix(in srgb, white var(--k-btn-gloss), transparent),
-        inset 0 -1px 0 color-mix(in srgb, var(--c-text) var(--k-btn-shadow), transparent),
-        inset -4px 0 5px -4px color-mix(in srgb, var(--c-text) var(--k-btn-shadow), transparent);
-    transition: background-color 0.15s ease;
-}
-.card .table-bordered tbody td:nth-child(2) {
-    box-shadow: inset 0 2px 3px -1px color-mix(in srgb, var(--c-text) var(--k-btn-shadow), transparent);
-}
-.card .table-bordered tbody tr:hover td:first-child {
-    background-color: var(--my-accent);
-}
-aside.navbar-vertical {
-    position: relative;
-    z-index: 1;
-}
+/* =====================================================================
+   СЛОИ BOOTSTRAP, МОДАЛКИ, ТУЛТИПЫ, КАРТА
+   ===================================================================== */
 .dropdown-menu,
 .select2-dropdown {
     z-index: 1050 !important;
 }
-
-/* Слои Bootstrap: backdrop ниже модального окна */
 .modal-backdrop {
     z-index: 1050;
 }
-
 .modal {
     z-index: 1055;
 }
-
-/* Окно действия с формой выше модалки загрузки */
+/* окно действия с формой выше модалки загрузки */
 .modal:not(.modal-blur) {
     z-index: 1060 !important;
 }
-
 .modal.modal-blur {
     z-index: 1055 !important;
 }
-
-/* Offcanvas использует собственный слой Bootstrap */
 .offcanvas {
     z-index: 1045;
 }
+/* Bootstrap сам управляет backdrop; убираем только размытие */
+.modal.modal-blur {
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+}
+
+/* тултип длинного текста в списке: шире и с переносами (<br>, data-bs-html="true") */
+.tooltip-inner {
+    max-width: min(50vw, 60em);
+    text-align: left;
+    white-space: normal;
+    overflow-wrap: anywhere;
+}
+
 .map-card {
     padding: 0;
     overflow: hidden;
@@ -706,102 +1062,87 @@ aside.navbar-vertical {
     border: 0;
     display: block;
 }
-.bg-purple {
-    background-color: var(--c-accent) !important;
+
+/* =====================================================================
+   СТРАНИЦА ЛОГИНА
+   ===================================================================== */
+.container-tight {
+    width: min(92%, 520px) !important;
+    max-width: 520px !important;
 }
-.related-tables-card > .card-body {
-    background-color: #ffffff;
+.container-tight .navbar-brand {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0.6rem 1.2rem;
+    background: var(--my-plate-bg);
+    border: 2px solid var(--my-border);
+    border-radius: 10px;
 }
-.table th[data-column="tarif"],
-.table td[data-column="tarif"] {
-    min-width: 250px;
+.container-tight .navbar-brand-image {
+    height: 105px !important;
+    width: auto !important;
+    max-width: 260px !important;
+    object-fit: contain;
 }
-.table tbody tr:has(> td[data-column="balans"][data-negative="true"]) > td {
-    background-color: #ffe0e0 !important;
-    box-shadow: none !important;
+.container-tight .text-center.mb-4 {
+    margin-bottom: 30px !important;
 }
-.table tbody tr:has(> td[data-column="balans"][data-negative="true"]):hover > td {
-    background-color: #ffd0d0 !important;
-}
-/* кнопки действий на странице detail (Edit, Delete, кастомные action) */
-.page-header .btn,
-.card-header .btn {
-    border-radius: var(--k-btn-radius);
-    background-image: linear-gradient(
-        180deg,
-        color-mix(in srgb, white var(--k-btn-gloss), transparent),
-        transparent 70%
-    ) !important;
+.container-tight form.card {
+    background: color-mix(in srgb, var(--my-deep-bg) 96%, transparent) !important;
+    border: 1px solid color-mix(in srgb, var(--c-accent) 65%, transparent) !important;
+    border-radius: 16px !important;
     box-shadow:
-        0 1px 2px color-mix(in srgb, var(--c-text) var(--k-btn-shadow), transparent),
-        0 3px 8px color-mix(in srgb, var(--c-text) calc(var(--k-btn-shadow) / 2), transparent);
+        0 15px 50px rgba(0, 0, 0, 0.55),
+        0 0 30px color-mix(in srgb, var(--c-accent) 16%, transparent) !important;
 }
-/* вкладки related-tables: навигация под общую тему */
-.related-tables-card .nav-tabs .nav-link {
+.container-tight .card-body {
+    padding: 32px !important;
+}
+.container-tight .card-title {
+    color: var(--my-text-strong) !important;
+    font-size: 24px !important;
+    font-weight: 700 !important;
+}
+.container-tight .form-label {
+    color: var(--my-text-strong) !important;
+    font-weight: 600 !important;
+    font-size: 15px !important;
+}
+.container-tight .form-control {
+    min-height: 44px;
+}
+.container-tight .input-group-text {
+    border-radius: 0 8px 8px 0 !important;
+}
+.container-tight #toggle-password {
     color: var(--my-text) !important;
 }
-.related-tables-card .nav-tabs .nav-link.active {
-    background: var(--my-table-bg) !important;
-    border-color: var(--my-border) var(--my-border) var(--my-table-bg) !important;
+.container-tight #toggle-password:hover {
+    color: var(--my-accent-light) !important;
 }
-/* Не скрываем второй backdrop принудительно: Bootstrap управляет ими сам. */
-/* Убираем только размытие, не меняя обработку кликов и затемнение. */
-.modal.modal-blur {
-    backdrop-filter: none !important;
-    -webkit-backdrop-filter: none !important;
+.container-tight .btn-primary {
+    font-size: 16px !important;
+    font-weight: 700 !important;
+    min-height: 46px;
+    border-radius: 9px !important;
+    box-shadow: 0 5px 18px var(--my-accent-glow);
+    transition: 0.2s ease;
 }
-
-/* Стандартные кнопки в футере модалок (подтверждение/отмена) — под общую тему */
-.modal-footer .btn {
-    border-radius: var(--k-btn-radius);
-    background-image: linear-gradient(
-        180deg,
-        color-mix(in srgb, white var(--k-btn-gloss), transparent),
-        transparent 70%
-    ) !important;
-    box-shadow:
-        0 1px 2px color-mix(in srgb, var(--c-text) var(--k-btn-shadow), transparent),
-        0 3px 8px color-mix(in srgb, var(--c-text) calc(var(--k-btn-shadow) / 2), transparent);
-    transition:
-        box-shadow 0.15s ease,
-        transform 0.15s ease,
-        background-color 0.15s ease;
-}
-.modal-footer .btn-primary {
-    background-color: var(--my-primary-bg);
-    border: 1px solid var(--my-primary-bg);
-    color: var(--my-primary-text);
-}
-.modal-footer .btn-primary:hover,
-.modal-footer .btn-primary:focus {
-    background-color: var(--my-accent);
-    border-color: var(--my-btn-border);
-    color: var(--my-text);
-}
-.modal-footer .btn:not(.btn-primary):not(.btn-danger) {
-    background-color: var(--my-btn-bg);
-    border: 1px solid var(--my-btn-border);
-    color: var(--my-text);
-}
-.modal-footer .btn:not(.btn-primary):not(.btn-danger):hover,
-.modal-footer .btn:not(.btn-primary):not(.btn-danger):focus {
-    background-color: var(--my-accent);
-    color: var(--my-text);
-}
-.modal-footer .btn:hover {
+.container-tight .btn-primary:hover {
+    filter: brightness(1.12);
+    box-shadow: 0 5px 25px var(--my-accent-glow);
     transform: translateY(-1px);
 }
-.modal-footer .btn:active {
-    transform: translateY(0);
+.container-tight .invalid-feedback {
+    color: var(--my-danger-text) !important;
 }
-.modal-footer .btn:focus-visible {
-    box-shadow: 0 0 0 0.2rem var(--my-accent-glow);
-}
-/* Тултип длинного текста в списке: шире (до полэкрана) и с переносами строк.
-   Переносы даёт <br> (data-bs-html="true" в fields/list/_truncated.html). */
-.tooltip-inner {
-    max-width: min(50vw, 60em);
-    text-align: left;
-    white-space: normal;
-    overflow-wrap: anywhere;
+
+@media (max-width: 576px) {
+    .container-tight .card-body {
+        padding: 22px !important;
+    }
+    .container-tight .navbar-brand-image {
+        height: 85px !important;
+    }
 }
