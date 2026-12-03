@@ -1146,3 +1146,94 @@ header.navbar .nav-link,
         height: 85px !important;
     }
 }
+.page-body h2:not(.card h2) {
+    display: inline-block;
+    padding: 0.35rem 0.8rem;
+    background: var(--my-plate-bg);
+    border: 2px solid var(--my-border);
+    border-radius: 6px;
+}
+/* мобильная панель: аватар пользователя */
+aside.navbar-vertical .avatar {
+    background-color: var(--my-plate-bg) !important;
+    border: 2px solid var(--my-border);
+}
+
+@media (max-width: 991.98px) {
+    .theme-toggle {
+        width: 32px;
+        height: 32px;
+        font-size: 15px;
+        opacity: 0.85;
+    }
+}
+@media (max-width: 991.98px) {
+    html {
+        font-size: 14px; /* масштаб всего интерфейса на rem; попробуй 13–15 */
+    }
+
+    /* логотип в верхней панели */
+    .navbar-vertical .navbar-brand {
+        height: auto !important;
+        min-height: 0 !important;
+        padding: 6px 8px !important;
+    }
+    .navbar-vertical .navbar-brand img,
+    .navbar-vertical .navbar-brand-image,
+    .navbar-vertical a.navbar-brand img {
+        width: auto !important;
+        height: 40px !important;
+        min-width: 0 !important;
+        min-height: 0 !important;
+        max-width: 160px !important;
+    }
+
+    .container-xl {
+        padding-left: 0.5rem;
+        padding-right: 0.5rem;
+    }
+
+    /* заголовок и крошки */
+    .page-header .breadcrumb {
+        display: none;
+    }
+    .page-header h1 {
+        font-size: 1.1rem;
+        padding: 0.25rem 0.6rem;
+    }
+
+    /* тулбар: кнопки помельче и плотнее */
+    .card-header {
+        flex-wrap: wrap;
+        gap: 0.4rem;
+        padding: 0.5rem;
+    }
+    .card-header .btn,
+    .card-footer .pagination .page-link {
+        padding: 0.25rem 0.5rem;
+        font-size: 0.8rem;
+    }
+
+    /* таблица */
+    .card {
+        border-width: 1px !important;
+        border-radius: 10px !important;
+    }
+    .card .table thead th,
+    .card-table td {
+        padding: 0.35rem 0.5rem;
+    }
+    .card-table td {
+        max-width: 180px;
+    }
+
+    .card-footer {
+        flex-wrap: wrap;
+        gap: 0.5rem;
+    }
+}
+@media (max-width: 991.98px) {
+    html:has(.card-table) body {
+        min-width: 1100px; /* подбери под свои таблицы */
+    }
+}
