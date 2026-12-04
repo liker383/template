@@ -34,7 +34,7 @@ def setup_admin(app: FastAPI):
     admin = Admin(
         session_provider=async_engine,
         base_url="/admin",
-        title="Project",
+        title=f"{cfg.db.project.name}",
         route_name="admin",
         debug=False,
         auth_provider=MyAuthProvider(),

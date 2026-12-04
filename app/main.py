@@ -27,7 +27,7 @@ Redis.save_secret_key(cfg.fastcore.secretkey)
 
 
 app = FastAPI(
-    title="Project API",
+    title=f"{cfg.db.project.name} API",
     description="API проекта",
     version="1.0.0",
     root_path=cfg.fastcore.root_path,
