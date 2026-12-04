@@ -10,7 +10,7 @@ class AccountAdminView(BaseAdminView):
     def __init__(self, model):
         super().__init__(
             model,
-            icon="fa-solid fa-building",
+            icon=Account.icon,
             menu_label="Аккаунты",
         )
 

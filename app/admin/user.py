@@ -25,7 +25,7 @@ class UserAdminView(BaseAdminView):
     def __init__(self, model):
         super().__init__(
             model,
-            icon="fa-solid fa-user",
+            icon=User.icon,
             menu_label="Пользователи",
         )
 

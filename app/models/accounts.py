@@ -1,4 +1,5 @@
 from html import escape
+from typing import ClassVar
 
 from sqlalchemy import Boolean, Integer, String, text
 from sqlalchemy.orm import Mapped, mapped_column, relationship
@@ -26,12 +27,10 @@ class Account(DbBase):
     def __str__(self):
         return self.name
 
+    icon: ClassVar[str] = "fa-solid fa-user-circle"
+
     async def __admin_repr__(self, request: Request):
-        return (
-            f'<span><i class="fa-solid fa-user-circle"></i> {escape(self.name)}</span>'
-        )
+        return f'<span><i class="{self.icon}"></i> {escape(self.name)}</span>'
 
     async def __admin_select2_repr__(self, request: Request) -> str:
-        return (
-            f'<span><i class="fa-solid fa-user-circle"></i> {escape(self.name)}</span>'
-        )
+        return f'<span><i class="{self.icon}"></i> {escape(self.name)}</span>'
