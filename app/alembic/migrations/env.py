@@ -65,16 +65,10 @@ def run_migrations_offline() -> None:
 
 
 def run_migrations_online() -> None:
-    kwargs = {}
-    if AUTOGENERATE:
-        # только для автогенерации: убирает ложные пересоздания FK
-        kwargs["connect_args"] = {"options": "-csearch_path=public"}
-
     connectable = engine_from_config(
         config.get_section(config.config_ini_section, {}),
         prefix="sqlalchemy.",
         poolclass=pool.NullPool,
-        **kwargs,
     )
 
     with connectable.connect() as connection:
@@ -88,6 +82,10 @@ def run_migrations_online() -> None:
         )
 
         with context.begin_transaction():
+            if AUTOGENERATE:
+                # Только для автогенерации: убирает ложные пересоздания FK
+                connection.exec_driver_sql("SET LOCAL search_path TO public")
+
             context.run_migrations()
 
 
