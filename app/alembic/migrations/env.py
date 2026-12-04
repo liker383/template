@@ -17,16 +17,6 @@ target_metadata = DbBase.metadata
 
 
 def _is_compare_run() -> bool:
-    """True для команд, которые сравнивают модели со схемой БД:
-    `revision --autogenerate` и `check`.
-
-    Для них подключаемся с search_path=public, иначе alembic выдаёт
-    ложные расхождения (пересоздание FK и т.п.) из-за того, что таблицы
-    лежат в отдельной схеме `hotspot`.
-
-    `check` внутри включает autogenerate, но флага в cmd_opts нет — поэтому
-    дополнительно смотрим на имя команды (cmd_opts.cmd[0].__name__).
-    """
     cmd_opts = getattr(config, "cmd_opts", None)
     if cmd_opts is None:
         return False
@@ -38,8 +28,13 @@ def _is_compare_run() -> bool:
     return False
 
 
-# true для `alembic revision --autogenerate` и `alembic check`
 AUTOGENERATE = _is_compare_run()
+
+
+def include_name(name, type_, parent_names):
+    if type_ == "schema":
+        return name == target_metadata.schema
+    return True
 
 
 def include_object(object, name, type_, reflected, compare_to):
@@ -56,6 +51,7 @@ def run_migrations_offline() -> None:
         literal_binds=True,
         dialect_opts={"paramstyle": "named"},
         include_schemas=True,
+        include_name=include_name,
         include_object=include_object,
         version_table_schema=target_metadata.schema,
     )
@@ -72,20 +68,21 @@ def run_migrations_online() -> None:
     )
 
     with connectable.connect() as connection:
+        if AUTOGENERATE:
+            connection.exec_driver_sql("SET LOCAL search_path TO public")
+            connection.dialect.default_schema_name = "public"
+
         context.configure(
             connection=connection,
             target_metadata=target_metadata,
             compare_server_default=True,
             include_schemas=True,
+            include_name=include_name,
             include_object=include_object,
             version_table_schema=target_metadata.schema,
         )
 
         with context.begin_transaction():
-            if AUTOGENERATE:
-                # Только для автогенерации: убирает ложные пересоздания FK
-                connection.exec_driver_sql("SET LOCAL search_path TO public")
-
             context.run_migrations()
 
 
