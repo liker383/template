@@ -1237,3 +1237,6 @@ aside.navbar-vertical .avatar {
         min-width: 1100px; /* подбери под свои таблицы */
     }
 }
+.navbar-brand-autodark .navbar-brand-image {
+    filter: none !important;
+}
