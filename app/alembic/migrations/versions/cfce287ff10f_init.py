@@ -10,6 +10,7 @@ from typing import Sequence, Union
 
 import sqlalchemy as sa
 from alembic import op
+from sqlalchemy.dialects import postgresql
 
 from app.core import cfg
 
@@ -105,6 +106,49 @@ def upgrade() -> None:
         unique=True,
         schema=f"{cfg.db.project.name}",
     )
+    op.create_table(
+        "api_keys",
+        sa.Column("id", sa.Integer(), nullable=False),
+        sa.Column("key", sa.String(), nullable=False),
+        sa.Column("ip", postgresql.INET(), nullable=False),
+        sa.Column("active", sa.Boolean(), nullable=False),
+        sa.Column(
+            "date_added",
+            sa.TIMESTAMP(timezone=True),
+            server_default=sa.text("now()"),
+            nullable=False,
+        ),
+        sa.PrimaryKeyConstraint("id", name=op.f("pk_api_keys")),
+        schema="ascue",
+    )
+    op.create_index(
+        op.f("ix_ascue_api_keys_date_added"),
+        "api_keys",
+        ["date_added"],
+        unique=False,
+        schema=f"{cfg.db.project.name}",
+    )
+    op.create_index(
+        op.f("ix_ascue_api_keys_id"),
+        "api_keys",
+        ["id"],
+        unique=False,
+        schema=f"{cfg.db.project.name}",
+    )
+    op.create_index(
+        op.f("ix_ascue_api_keys_ip"),
+        "api_keys",
+        ["ip"],
+        unique=False,
+        schema=f"{cfg.db.project.name}",
+    )
+    op.create_index(
+        op.f("ix_ascue_api_keys_key"),
+        "api_keys",
+        ["key"],
+        unique=True,
+        schema=f"{cfg.db.project.name}",
+    )
     # ### end Alembic commands ###
 
 
@@ -143,4 +187,28 @@ def downgrade() -> None:
         schema=f"{cfg.db.project.name}",
     )
     op.drop_table("accounts", schema=f"{cfg.db.project.name}")
+    op.drop_index(
+        op.f("ix_ascue_api_keys_key"),
+        table_name="api_keys",
+        schema=f"{cfg.db.project.name}",
+    )
+    op.drop_index(
+        op.f("ix_ascue_api_keys_ip"),
+        table_name="api_keys",
+        schema=f"{cfg.db.project.name}",
+    )
+    op.drop_index(
+        op.f("ix_ascue_api_keys_id"),
+        table_name="api_keys",
+        schema=f"{cfg.db.project.name}",
+    )
+    op.drop_index(
+        op.f("ix_ascue_api_keys_date_added"),
+        table_name="api_keys",
+        schema=f"{cfg.db.project.name}",
+    )
+    op.drop_table(
+        "api_keys",
+        schema=f"{cfg.db.project.name}",
+    )
     # ### end Alembic commands ###

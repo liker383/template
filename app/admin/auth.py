@@ -1,3 +1,4 @@
+from fastapi import Header, HTTPException, Request
 from starlette_admin.auth import AdminUser, AuthProvider
 from starlette_admin.exceptions import FormValidationError, LoginFailed
 
@@ -34,3 +35,21 @@ class MyAuthProvider(AuthProvider):
 
     async def logout(self, request):
         request.session.clear()
+
+    @staticmethod
+    async def verify_external_token(request: Request, x_external_token: str = Header()):
+        xff = request.headers.get("x-forwarded-for")
+        real_ip = request.headers.get("x-real-ip", "").strip()
+        if real_ip:
+            client_ip = real_ip
+        else:
+            client_ip = request.client.host
+        # logger.error(f"client_ip: {client_ip}")
+        # client_ip = "10.10.10.10"
+        key = await UserWorkASync.verify_api_key(ip=client_ip, token=x_external_token)
+        if not key:
+            raise HTTPException(
+                status_code=403,
+                detail={"error": "IP not allowed", "display_message": "IP не разрешен"},
+            )
+        return True

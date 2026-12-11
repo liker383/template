@@ -7,9 +7,10 @@ from starlette_admin.theme import ClassMap, DefaultTheme, TablerSettings
 
 from app.core import cfg
 from app.db import async_engine
-from app.models import Account, User
+from app.models import Account, ApiKeys, User
 
 from .account import AccountAdminView
+from .api_keys import ApiKeysAdminView
 from .auth import MyAuthProvider
 from .user import UserAdminView
 
@@ -58,6 +59,7 @@ def setup_admin(app: FastAPI):
         views=[
             AccountAdminView(Account),
             UserAdminView(User),
+            ApiKeysAdminView(ApiKeys),
         ],
     )
 

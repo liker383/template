@@ -3,7 +3,7 @@ from sqlalchemy.exc import SQLAlchemyError
 from sqlalchemy.orm import selectinload
 
 from app.db import async_connection
-from app.models import Account, User
+from app.models import Account, ApiKeys, User
 from app.schemas import AccountPydantic, UserPydantic
 
 
@@ -210,3 +210,25 @@ class UserWorkASync:
         result = await session.execute(stmt)
         users = result.scalars().all()
         return [UserPydantic.model_validate(user) for user in users]
+
+    @staticmethod
+    @async_connection
+    async def verify_api_key(ip: str, token: str, **kwargs) -> bool:
+        session = kwargs.get("session")
+        if not session:
+            raise SQLAlchemyError("Session not provided")
+
+        # Нормализуем IP (убираем IPv4-mapped IPv6 префикс)
+        try:
+            normalized_ip = str(ipaddress.ip_address(ip))
+        except ValueError:
+            return False
+
+        result = await session.execute(
+            select(ApiKeys)
+            .where(ApiKeys.ip == normalized_ip)
+            .where(ApiKeys.key == token)
+            .where(ApiKeys.active)
+        )
+        key = result.scalar_one_or_none()
+        return key is not None
