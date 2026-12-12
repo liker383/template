@@ -71,9 +71,21 @@
     --my-muted: color-mix(in srgb, var(--c-text) 70%, var(--c-main));
 
     /* границы */
-    --my-border: color-mix(in srgb, var(--c-text) var(--k-border-mix), var(--c-main));
-    --my-border-accent: color-mix(in srgb, var(--c-accent) var(--k-border-accent-mix), var(--c-main));
-    --my-detail-border: color-mix(in srgb, var(--c-text) var(--k-detail-border-alpha), transparent);
+    --my-border: color-mix(
+        in srgb,
+        var(--c-text) var(--k-border-mix),
+        var(--c-main)
+    );
+    --my-border-accent: color-mix(
+        in srgb,
+        var(--c-accent) var(--k-border-accent-mix),
+        var(--c-main)
+    );
+    --my-detail-border: color-mix(
+        in srgb,
+        var(--c-text) var(--k-detail-border-alpha),
+        transparent
+    );
 
     /* акцент */
     --my-accent: var(--c-accent);
@@ -82,47 +94,116 @@
     --my-accent-lighter: color-mix(in srgb, var(--c-accent) 50%, var(--c-text));
     --my-accent-hi: color-mix(in srgb, var(--c-accent) 85%, white);
     --my-accent-dark: color-mix(in srgb, var(--c-accent) 85%, black);
-    --my-accent-active: color-mix(in srgb, var(--c-accent) var(--k-active-alpha), transparent);
-    --my-accent-glow: color-mix(in srgb, var(--c-accent) var(--k-glow-alpha), transparent);
-    --my-accent-soft: color-mix(in srgb, var(--c-accent) var(--k-soft-alpha), transparent);
-    --my-ring: color-mix(in srgb, var(--c-accent) var(--k-ring-alpha), transparent);
-    --my-gradient: linear-gradient(135deg, var(--my-accent-hi), var(--c-accent) 55%, var(--my-accent-dark));
+    --my-accent-active: color-mix(
+        in srgb,
+        var(--c-accent) var(--k-active-alpha),
+        transparent
+    );
+    --my-accent-glow: color-mix(
+        in srgb,
+        var(--c-accent) var(--k-glow-alpha),
+        transparent
+    );
+    --my-accent-soft: color-mix(
+        in srgb,
+        var(--c-accent) var(--k-soft-alpha),
+        transparent
+    );
+    --my-ring: color-mix(
+        in srgb,
+        var(--c-accent) var(--k-ring-alpha),
+        transparent
+    );
+    --my-gradient: linear-gradient(
+        135deg,
+        var(--my-accent-hi),
+        var(--c-accent) 55%,
+        var(--my-accent-dark)
+    );
 
     /* таблицы */
-    --my-table-hover-bg: color-mix(in srgb, var(--c-text) var(--k-row-hover-alpha), transparent);
-    --my-detail-key-bg: color-mix(in srgb, var(--c-secondary) var(--k-head-mix), var(--c-main));
-    --my-detail-value-bg: color-mix(in srgb, var(--c-accent) var(--k-table-mix), var(--c-main));
+    --my-table-hover-bg: color-mix(
+        in srgb,
+        var(--c-text) var(--k-row-hover-alpha),
+        transparent
+    );
+    --my-detail-key-bg: color-mix(
+        in srgb,
+        var(--c-secondary) var(--k-head-mix),
+        var(--c-main)
+    );
+    --my-detail-value-bg: color-mix(
+        in srgb,
+        var(--c-accent) var(--k-table-mix),
+        var(--c-main)
+    );
 
     /* поля ввода */
-    --my-input-bg: color-mix(in srgb, var(--c-accent) var(--k-table-mix), var(--c-main));
-    --my-input-bg-focus: color-mix(in srgb, var(--c-accent) var(--k-input-focus-mix), var(--c-main));
+    --my-input-bg: color-mix(
+        in srgb,
+        var(--c-accent) var(--k-table-mix),
+        var(--c-main)
+    );
+    --my-input-bg-focus: color-mix(
+        in srgb,
+        var(--c-accent) var(--k-input-focus-mix),
+        var(--c-main)
+    );
     --my-input-border: var(--my-border-accent);
-    --my-placeholder: color-mix(in srgb, var(--c-text) var(--k-placeholder-alpha), transparent);
+    --my-placeholder: color-mix(
+        in srgb,
+        var(--c-text) var(--k-placeholder-alpha),
+        transparent
+    );
 
     /* кнопки */
     --my-btn-bg: var(--c-secondary);
     --my-btn-border: var(--my-border-accent);
     --my-primary-bg: var(--c-accent);
     --my-primary-text: var(--c-on-accent);
-    --my-file-btn-bg: color-mix(in srgb, var(--c-accent) 25%, var(--c-secondary));
+    --my-file-btn-bg: color-mix(
+        in srgb,
+        var(--c-accent) 25%,
+        var(--c-secondary)
+    );
 
     /* danger */
     --my-danger-bg: color-mix(in srgb, var(--c-danger) 22%, var(--c-main));
-    --my-danger-bg-hover: color-mix(in srgb, var(--c-danger) 32%, var(--c-main));
+    --my-danger-bg-hover: color-mix(
+        in srgb,
+        var(--c-danger) 32%,
+        var(--c-main)
+    );
     --my-danger-border: color-mix(in srgb, var(--c-danger) 55%, var(--c-main));
     --my-danger-text: color-mix(in srgb, var(--c-danger) 65%, var(--c-text));
-    --my-danger-text-hover: color-mix(in srgb, var(--c-danger) 45%, var(--c-text));
+    --my-danger-text-hover: color-mix(
+        in srgb,
+        var(--c-danger) 45%,
+        var(--c-text)
+    );
     --my-danger-soft: color-mix(in srgb, var(--c-danger) 15%, transparent);
     --my-neg-row-bg: color-mix(in srgb, var(--c-danger) 20%, var(--c-main));
-    --my-neg-row-hover-bg: color-mix(in srgb, var(--c-danger) 30%, var(--c-main));
+    --my-neg-row-hover-bg: color-mix(
+        in srgb,
+        var(--c-danger) 30%,
+        var(--c-main)
+    );
 
     /* навбар */
-    --my-navbar-color: color-mix(in srgb, var(--c-text) var(--k-navbar-alpha), transparent);
+    --my-navbar-color: color-mix(
+        in srgb,
+        var(--c-text) var(--k-navbar-alpha),
+        transparent
+    );
     --my-navbar-hover-color: var(--c-text);
     --my-navbar-active-color: var(--c-text);
     --my-navbar-brand-color: var(--c-text);
     --my-navbar-brand-hover-color: var(--c-text);
-    --my-navbar-toggler-border-color: color-mix(in srgb, var(--c-text) 25%, transparent);
+    --my-navbar-toggler-border-color: color-mix(
+        in srgb,
+        var(--c-text) 25%,
+        transparent
+    );
 
     /* Tabler */
     --tblr-body-color: var(--my-text);
@@ -136,7 +217,8 @@
    ===================================================================== */
 body {
     background:
-        linear-gradient(var(--my-bg-overlay), var(--my-bg-overlay)) center / cover no-repeat fixed,
+        linear-gradient(var(--my-bg-overlay), var(--my-bg-overlay)) center /
+            cover no-repeat fixed,
         var(--my-bg-image) center / cover no-repeat fixed !important;
 }
 
@@ -322,7 +404,10 @@ header.navbar .dropdown-item.text-danger:hover {
     background-color: var(--my-neg-row-bg) !important;
     box-shadow: none !important;
 }
-.table tbody tr:has(> td[data-column="balans"][data-negative="true"]):hover > td {
+.table
+    tbody
+    tr:has(> td[data-column="balans"][data-negative="true"]):hover
+    > td {
     background-color: var(--my-neg-row-hover-bg) !important;
 }
 
@@ -428,7 +513,9 @@ header.navbar .dropdown-item.text-danger:hover {
 .form-select,
 select,
 textarea,
-input:not([type="checkbox"]):not([type="radio"]):not([type="submit"]):not([type="button"]):not([type="hidden"]) {
+input:not([type="checkbox"]):not([type="radio"]):not([type="submit"]):not(
+        [type="button"]
+    ):not([type="hidden"]) {
     background-color: var(--my-input-bg) !important;
     color: var(--my-text) !important;
     border: 1px solid var(--my-input-border) !important;
@@ -548,8 +635,12 @@ form .card-body .form-switch {
     border: 1px solid var(--my-input-border) !important;
     box-shadow: none !important;
 }
-.select2-container--default .select2-selection--single .select2-selection__rendered,
-.select2-container--default .select2-selection--multiple .select2-selection__rendered {
+.select2-container--default
+    .select2-selection--single
+    .select2-selection__rendered,
+.select2-container--default
+    .select2-selection--multiple
+    .select2-selection__rendered {
     color: var(--my-text) !important;
 }
 .select2-container--default .select2-selection__placeholder {
@@ -558,27 +649,39 @@ form .card-body .form-switch {
 .select2-container--default .select2-selection__clear {
     color: var(--my-text) !important;
 }
-.select2-container--default .select2-selection--single .select2-selection__arrow b {
+.select2-container--default
+    .select2-selection--single
+    .select2-selection__arrow
+    b {
     border-color: var(--my-text) transparent transparent transparent !important;
 }
-.select2-container--default.select2-container--open .select2-selection--single .select2-selection__arrow b {
+.select2-container--default.select2-container--open
+    .select2-selection--single
+    .select2-selection__arrow
+    b {
     border-color: transparent transparent var(--my-text) transparent !important;
 }
 .select2-container--default.select2-container--focus .select2-selection--single,
-.select2-container--default.select2-container--focus .select2-selection--multiple,
+.select2-container--default.select2-container--focus
+    .select2-selection--multiple,
 .select2-container--default.select2-container--open .select2-selection--single,
-.select2-container--default.select2-container--open .select2-selection--multiple {
+.select2-container--default.select2-container--open
+    .select2-selection--multiple {
     border-color: var(--my-border) !important;
     box-shadow: 0 0 0 0.2rem var(--my-accent-glow) !important;
 }
 
 /* выбранные значения (теги) в multiple */
-.select2-container--default .select2-selection--multiple .select2-selection__choice {
+.select2-container--default
+    .select2-selection--multiple
+    .select2-selection__choice {
     background: var(--my-thead-bg) !important;
     border: 1px solid var(--my-input-border) !important;
     color: var(--my-text) !important;
 }
-.select2-container--default .select2-selection--multiple .select2-selection__choice__remove {
+.select2-container--default
+    .select2-selection--multiple
+    .select2-selection__choice__remove {
     color: var(--my-text) !important;
     border-right-color: var(--my-input-border) !important;
 }
@@ -603,7 +706,8 @@ form .card-body .form-switch {
     background-color: var(--my-accent-active) !important;
 }
 .select2-container--default .select2-results__option--highlighted,
-.select2-container--default .select2-results__option--highlighted[aria-selected] {
+.select2-container--default
+    .select2-results__option--highlighted[aria-selected] {
     background-color: var(--my-accent) !important;
     color: var(--my-text) !important;
 }
@@ -616,10 +720,18 @@ form .card-body .select2-container--default .select2-selection--multiple {
 form .card-body .select2-container--default .select2-selection--single {
     height: calc(1.25rem + 0.5rem + 2px) !important;
 }
-form .card-body .select2-container--default .select2-selection--single .select2-selection__rendered {
+form
+    .card-body
+    .select2-container--default
+    .select2-selection--single
+    .select2-selection__rendered {
     line-height: calc(1.25rem + 0.5rem) !important;
 }
-form .card-body .select2-container--default .select2-selection--single .select2-selection__arrow {
+form
+    .card-body
+    .select2-container--default
+    .select2-selection--single
+    .select2-selection__arrow {
     height: calc(1.25rem + 0.5rem) !important;
 }
 
@@ -703,8 +815,14 @@ button:disabled,
         transparent 70%
     ) !important;
     box-shadow:
-        0 1px 2px color-mix(in srgb, var(--c-text) var(--k-btn-shadow), transparent),
-        0 3px 8px color-mix(in srgb, var(--c-text) calc(var(--k-btn-shadow) / 2), transparent);
+        0 1px 2px
+            color-mix(in srgb, var(--c-text) var(--k-btn-shadow), transparent),
+        0 3px 8px
+            color-mix(
+                in srgb,
+                var(--c-text) calc(var(--k-btn-shadow) / 2),
+                transparent
+            );
     transition:
         box-shadow 0.15s ease,
         transform 0.15s ease,
@@ -715,14 +833,21 @@ button:disabled,
 .card-footer .pagination .page-link:hover {
     transform: translateY(-1px);
     box-shadow:
-        0 2px 4px color-mix(in srgb, var(--c-text) var(--k-btn-shadow), transparent),
-        0 6px 14px color-mix(in srgb, var(--c-text) calc(var(--k-btn-shadow) * 0.8), transparent);
+        0 2px 4px
+            color-mix(in srgb, var(--c-text) var(--k-btn-shadow), transparent),
+        0 6px 14px
+            color-mix(
+                in srgb,
+                var(--c-text) calc(var(--k-btn-shadow) * 0.8),
+                transparent
+            );
 }
 .card-header .btn:active,
 .modal-footer .btn:active,
 .card-footer .pagination .page-link:active {
     transform: translateY(0);
-    box-shadow: inset 0 1px 3px color-mix(in srgb, var(--c-text) 25%, transparent);
+    box-shadow: inset 0 1px 3px
+        color-mix(in srgb, var(--c-text) 25%, transparent);
 }
 .card-header .btn:focus-visible,
 .modal-footer .btn:focus-visible,
@@ -751,8 +876,14 @@ button:disabled,
 .select2-dropdown {
     border-radius: 8px;
     box-shadow:
-        0 4px 12px color-mix(in srgb, var(--c-text) var(--k-card-shadow), transparent),
-        0 12px 28px color-mix(in srgb, var(--c-text) calc(var(--k-card-shadow) * 0.8), transparent) !important;
+        0 4px 12px
+            color-mix(in srgb, var(--c-text) var(--k-card-shadow), transparent),
+        0 12px 28px
+            color-mix(
+                in srgb,
+                var(--c-text) calc(var(--k-card-shadow) * 0.8),
+                transparent
+            ) !important;
 }
 
 /* =====================================================================
@@ -761,12 +892,19 @@ button:disabled,
 .card {
     border-radius: var(--k-card-radius) !important;
     box-shadow:
-        0 1px 2px color-mix(in srgb, var(--c-text) var(--k-card-shadow), transparent),
-        0 8px 24px color-mix(in srgb, var(--c-text) calc(var(--k-card-shadow) * 0.9), transparent) !important;
+        0 1px 2px
+            color-mix(in srgb, var(--c-text) var(--k-card-shadow), transparent),
+        0 8px 24px
+            color-mix(
+                in srgb,
+                var(--c-text) calc(var(--k-card-shadow) * 0.9),
+                transparent
+            ) !important;
 }
 .card .card {
     border-radius: 8px !important;
-    box-shadow: 0 1px 3px color-mix(in srgb, var(--c-text) var(--k-card-shadow), transparent) !important;
+    box-shadow: 0 1px 3px
+        color-mix(in srgb, var(--c-text) var(--k-card-shadow), transparent) !important;
 }
 
 /* шапка таблицы: лёгкий блик сверху */
@@ -787,12 +925,15 @@ button:disabled,
     );
     box-shadow:
         inset 0 1px 0 color-mix(in srgb, white var(--k-btn-gloss), transparent),
-        inset 0 -1px 0 color-mix(in srgb, var(--c-text) var(--k-btn-shadow), transparent),
-        inset -4px 0 5px -4px color-mix(in srgb, var(--c-text) var(--k-btn-shadow), transparent);
+        inset 0 -1px 0
+            color-mix(in srgb, var(--c-text) var(--k-btn-shadow), transparent),
+        inset -4px 0 5px -4px
+            color-mix(in srgb, var(--c-text) var(--k-btn-shadow), transparent);
     transition: background-color 0.15s ease;
 }
 .card .table-bordered tbody td:nth-child(2) {
-    box-shadow: inset 0 2px 3px -1px color-mix(in srgb, var(--c-text) var(--k-btn-shadow), transparent);
+    box-shadow: inset 0 2px 3px -1px
+        color-mix(in srgb, var(--c-text) var(--k-btn-shadow), transparent);
 }
 .card .table-bordered tbody tr:hover td:first-child {
     background-color: var(--my-accent);
@@ -929,8 +1070,14 @@ header.navbar .nav-link,
         transparent 70%
     );
     box-shadow:
-        0 1px 2px color-mix(in srgb, var(--c-text) var(--k-btn-shadow), transparent),
-        0 3px 8px color-mix(in srgb, var(--c-text) calc(var(--k-btn-shadow) / 2), transparent);
+        0 1px 2px
+            color-mix(in srgb, var(--c-text) var(--k-btn-shadow), transparent),
+        0 3px 8px
+            color-mix(
+                in srgb,
+                var(--c-text) calc(var(--k-btn-shadow) / 2),
+                transparent
+            );
 }
 
 /* =====================================================================
@@ -1089,7 +1236,11 @@ header.navbar .nav-link,
     margin-bottom: 30px !important;
 }
 .container-tight form.card {
-    background: color-mix(in srgb, var(--my-deep-bg) 96%, transparent) !important;
+    background: color-mix(
+        in srgb,
+        var(--my-deep-bg) 96%,
+        transparent
+    ) !important;
     border: 1px solid color-mix(in srgb, var(--c-accent) 65%, transparent) !important;
     border-radius: 16px !important;
     box-shadow:
@@ -1182,10 +1333,11 @@ aside.navbar-vertical .avatar {
     .navbar-vertical .navbar-brand-image,
     .navbar-vertical a.navbar-brand img {
         width: auto !important;
-        height: 40px !important;
+        height: 64px !important;
         min-width: 0 !important;
         min-height: 0 !important;
         max-width: 160px !important;
+        padding: 4px !important;
     }
 
     .container-xl {

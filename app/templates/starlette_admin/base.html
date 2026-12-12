@@ -16,26 +16,49 @@
 >
     <head>
         <meta charset="UTF-8" />
-        <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+        <meta
+            name="viewport"
+            content="width=device-width, initial-scale=1, viewport-fit=cover"
+        />
         {% block favicon %} {% if favicon_url(request) %}
-        <link rel="icon" type="image/x-icon" href="{{ favicon_url(request) }}" />
-        {% endif %} {% endblock %} {% block head_meta %}{% endblock %} {% block title %}
+        <link
+            rel="icon"
+            type="image/x-icon"
+            href="{{ favicon_url(request) }}"
+        />
+        {% endif %} {% endblock %} {% block head_meta %}{% endblock %} {% block
+        title %}
         <title>{{ title or app_title }}</title>
         {% endblock %} {% block core_css %}
-        <link rel="stylesheet" href="{{ static_url(request, 'css/vendor/tabler.min.css', v='1.4.0') }}" />
-        <link rel="stylesheet" href="{{ static_url(request, 'css/vendor/tabler-theme.min.css', v='1.4.0') }}" />
-        {% endblock %} {% block icon_css %} {% for link in icon_css_links(request) %}
+        <link
+            rel="stylesheet"
+            href="{{ static_url(request, 'css/vendor/tabler.min.css', v='1.4.0') }}"
+        />
+        <link
+            rel="stylesheet"
+            href="{{ static_url(request, 'css/vendor/tabler-theme.min.css', v='1.4.0') }}"
+        />
+        {% endblock %} {% block icon_css %} {% for link in
+        icon_css_links(request) %}
         <link rel="stylesheet" href="{{ link }}" />
         {% endfor %} {% endblock %} {% block fonts %}
-        <link rel="stylesheet" href="{{ static_url(request, 'css/inter.css') }}" />
-        {% endblock %} {% block plugin_css %} {% for link in plugin_css_links(request) %}
+        <link
+            rel="stylesheet"
+            href="{{ static_url(request, 'css/inter.css') }}"
+        />
+        {% endblock %} {% block plugin_css %} {% for link in
+        plugin_css_links(request) %}
         <link rel="stylesheet" href="{{ link }}" />
-        {% endfor %} {% endblock %} {% block head_css %} {% endblock %} {% block core_inline_css %}
-        <link rel="stylesheet" href="{{ static_url(request, 'css/select2-tabler.css', v=1) }}" />
+        {% endfor %} {% endblock %} {% block head_css %} {% endblock %} {% block
+        core_inline_css %}
+        <link
+            rel="stylesheet"
+            href="{{ static_url(request, 'css/select2-tabler.css', v=1) }}"
+        />
         <style>
             .navbar-logo {
                 width: auto;
-                height: 2rem;
+                height: 3rem;
             }
 
             .mark,
@@ -56,40 +79,45 @@
                 transform: translateX(4px);
             }
 
-            .btn-animate-icon.btn-animate-icon-rotate:focus-visible .sa-animate-icon,
+            .btn-animate-icon.btn-animate-icon-rotate:focus-visible
+                .sa-animate-icon,
             .btn-animate-icon.btn-animate-icon-rotate:hover .sa-animate-icon {
                 transform: rotate(90deg);
             }
         </style>
         {% endblock %} {% block head %}
-        <link rel="stylesheet" href="{{ static_url(request, 'css/custom.css') }}" />
+        <link
+            rel="stylesheet"
+            href="{{ static_url(request, 'css/custom.css') }}?v=7"
+        />
         <script src="{{ static_url(request, 'js/theme.js', v=1) }}"></script>
-        <style>
-            :root {
-                --tblr-font-sans-serif:
-                    "Inter Var", -apple-system, BlinkMacSystemFont, San Francisco, Segoe UI, Roboto, Helvetica Neue,
-                    sans-serif;
-            }
-
-            body {
-                font-feature-settings: "cv03", "cv04", "cv11";
-            }
-        </style>
         {% endblock %}
     </head>
     <body {% block body_attributes %}{% endblock %}>
-        {% block body %} {% endblock %} {% block modal %}{% endblock %} {% block core_js %}
+        {% block body %} {% endblock %} {% block modal %}{% endblock %} {% block
+        core_js %}
         <script src="{{ static_url(request, 'js/related-table-sort.js', v=1) }}"></script>
-        <script type="text/javascript" src="{{ static_url(request, 'js/vendor/jquery.min.js', v='v4.0.0') }}"></script>
+        <script
+            type="text/javascript"
+            src="{{ static_url(request, 'js/vendor/jquery.min.js', v='v4.0.0') }}"
+        ></script>
         <script
             type="text/javascript"
             src="{{ static_url(request, 'js/vendor/js.cookie.min.js', v='3.0.8') }}"
         ></script>
-        <script type="text/javascript" src="{{ static_url(request, 'js/vendor/tabler.min.js', v='1.4.0') }}"></script>
-        <script type="text/javascript" src="{{ static_url(request, 'js/sa-dom.js', v=1) }}"></script>
-        {% endblock %} {% block plugin_js %} {% for link in plugin_js_links(request) %}
+        <script
+            type="text/javascript"
+            src="{{ static_url(request, 'js/vendor/tabler.min.js', v='1.4.0') }}"
+        ></script>
+        <script
+            type="text/javascript"
+            src="{{ static_url(request, 'js/sa-dom.js', v=1) }}"
+        ></script>
+        {% endblock %} {% block plugin_js %} {% for link in
+        plugin_js_links(request) %}
         <script type="text/javascript" src="{{ link }}"></script>
-        {% endfor %} {% endblock %} {% block script %}{% endblock %} {# djlint:off #}
+        {% endfor %} {% endblock %} {% block script %}{% endblock %} {#
+        djlint:off #}
         <script>
             // Expose the active theme's IconSet so client scripts resolve semantic
             // icon names to markup classes without hardcoding a library.
