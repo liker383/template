@@ -1262,14 +1262,42 @@ header.navbar .nav-link,
 }
 .container-tight .form-control {
     min-height: 44px;
+    padding-right: 40px;
+}
+.container-tight .input-group {
+    position: relative;
 }
 .container-tight .input-group-text {
-    border-radius: 0 8px 8px 0 !important;
+    position: absolute;
+    right: 8px;
+    top: 50%;
+    transform: translateY(-50%);
+    z-index: 2;
+    padding: 0;
+    border: 0 !important;
+    border-radius: 0 !important;
+    background: transparent !important;
+    box-shadow: none !important;
 }
 .container-tight #toggle-password {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 20px;
+    height: 20px;
+    line-height: 1;
+    padding: 0 !important;
+    border: 0 !important;
+    border-radius: 0 !important;
+    background: transparent !important;
     color: var(--my-text) !important;
 }
+.container-tight #toggle-password svg {
+    width: 18px;
+    height: 18px;
+}
 .container-tight #toggle-password:hover {
+    background: transparent !important;
     color: var(--my-accent-light) !important;
 }
 .container-tight .btn-primary {
