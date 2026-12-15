@@ -19,7 +19,7 @@ class MyAuthProvider(AuthProvider):
                 }
             )
             return None
-        raise LoginFailed("Invalid username or password")
+        raise LoginFailed("Неверное имя пользователя или пароль")
 
     async def authenticate(self, request) -> AdminUser | None:
         username = request.session.get("user")

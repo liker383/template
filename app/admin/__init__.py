@@ -1,7 +1,7 @@
 from fastapi import FastAPI
 from starlette.middleware import Middleware
 from starlette.middleware.sessions import SessionMiddleware
-from starlette_admin import DropDown
+from starlette_admin import DropDown, I18nConfig, TimezoneConfig
 from starlette_admin.contrib.sqla import Admin
 from starlette_admin.theme import ClassMap, DefaultTheme, TablerSettings
 
@@ -40,6 +40,7 @@ def setup_admin(app: FastAPI):
         debug=False,
         auth_provider=MyAuthProvider(),
         secret_key=cfg.fastcore.secretkey,
+        i18n_config=I18nConfig(default_locale="ru"),
         middlewares=[Middleware(SessionMiddleware, secret_key=cfg.fastcore.secretkey)],
         templates_dir=str(cfg.fastcore.templates_path) + "/starlette_admin",
         static_dir=str(cfg.fastcore.static_path) + "/starlette_admin",
